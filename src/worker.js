@@ -1,9 +1,9 @@
-// ai.rhyslindmark.com/since : what changed in a package since a date.
-// Mounted by rhyslindmark-website's middleware, which strips the /since prefix
-// and maps /since.md to /index.md.
+// ai.rhyslindmark.com/auto-devrel/since : what changed in a package since a date.
+// Mounted by rhyslindmark-website's middleware, which strips the /auto-devrel/since prefix
+// and maps /auto-devrel/since.md to /index.md.
 import { parseFrom, npmReleases, pypiReleases, parseAtom, githubRepo, report, markdown, indexMarkdown, page } from './since.js';
 
-const UA = 'ai.rhyslindmark.com/since (+https://ai.rhyslindmark.com/since)';
+const UA = 'ai.rhyslindmark.com/auto-devrel/since (+https://ai.rhyslindmark.com/auto-devrel/since)';
 const get = (url, accept = 'application/json') =>
 	fetch(url, { headers: { 'User-Agent': UA, Accept: accept }, cf: { cacheTtl: 3600, cacheEverything: true } });
 
@@ -77,7 +77,7 @@ export default {
 		} catch (err) {
 			return md(`Lookup failed: ${err.message}`, 502);
 		}
-		if (found.error) return md(`${found.error}\n\nUsage: https://ai.rhyslindmark.com/since.md`, found.status);
+		if (found.error) return md(`${found.error}\n\nUsage: https://ai.rhyslindmark.com/auto-devrel/since.md`, found.status);
 		const r = report(found);
 		if (url.searchParams.get('format') === 'json') return Response.json(r, { headers });
 		const body = markdown(r);

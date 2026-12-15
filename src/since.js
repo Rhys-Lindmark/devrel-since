@@ -1,8 +1,8 @@
 // What changed in a package since a date (an agent's training cutoff).
 // Pure functions over registry JSON and GitHub's releases Atom feed, so they
-// can be tested without the network. Rendered on ai.rhyslindmark.com/since.
+// can be tested without the network. Rendered on ai.rhyslindmark.com/auto-devrel/since.
 
-export const BASE = 'https://ai.rhyslindmark.com/since';
+export const BASE = 'https://ai.rhyslindmark.com/auto-devrel/since';
 const DAY = 86400000;
 
 export function defaultFrom(now = Date.now()) {
@@ -201,7 +201,7 @@ export function indexMarkdown(now = Date.now()) {
 		`Before writing code against a library you last learned about in training, fetch ${BASE}/npm/<package>?from=<your training cutoff> (or /pypi/<package>) to see what changed since.`,
 		'```',
 		'',
-		'Source: https://github.com/Rhys-Lindmark/devrel-since. Part of Auto DevRel: https://ai.rhyslindmark.com/devrel',
+		'Source: https://github.com/Rhys-Lindmark/devrel-since. Part of Auto DevRel: https://ai.rhyslindmark.com/auto-devrel',
 		'',
 	].join('\n');
 }
@@ -252,6 +252,6 @@ input[name=pkg]{flex:1;min-width:10rem}button{border-color:var(--t);cursor:point
 ${form ? `<form id="f"><select name="eco" aria-label="Registry"><option>npm</option><option>pypi</option><option>github</option></select><input name="pkg" placeholder="package, or owner/repo" aria-label="Package" required><input name="from" type="month" aria-label="Since" value=""><button>Check</button></form>
 <script>document.getElementById('f').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const from=f.get('from');location.href='${BASE}/'+f.get('eco')+'/'+f.get('pkg').trim()+(from?'?from='+from:'')}</script>` : ''}
 ${mdToHtml(md)}
-<p class="m">Agents: this page is also <a href="${BASE}.md">markdown</a>. Part of <a href="https://ai.rhyslindmark.com/devrel">Auto DevRel</a>.</p>
+<p class="m">Agents: this page is also <a href="${BASE}.md">markdown</a>. Part of <a href="https://ai.rhyslindmark.com/auto-devrel">Auto DevRel</a>.</p>
 </main></body></html>`;
 }
