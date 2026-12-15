@@ -1,0 +1,5 @@
+name = "devrel-since"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+account_id = "f53f66cf5f3fa18577e91e87b5100136"
+workers_dev = true
