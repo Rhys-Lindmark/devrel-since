@@ -132,7 +132,7 @@ const d10 = (iso) => (iso ? iso.slice(0, 10) : '?');
 
 export function markdown(r) {
 	const L = [];
-	L.push(`# ${r.name} since ${r.from} (${r.eco})`, '');
+	L.push(`# ${r.name} since ${r.from} (${r.eco})`, '', SRC_MD, '');
 	if (!r.latest) {
 		L.push('No stable releases found.', '');
 	} else if (!r.since.length) {
@@ -176,6 +176,8 @@ export function indexMarkdown(now = Date.now()) {
 	return [
 		'# Since your cutoff',
 		'',
+		SRC_MD,
+		'',
 		'What changed in a package since a date: new versions, breaking (major) bumps, and the release notes. Built for coding agents, whose training data stops months before today.',
 		'',
 		'## Use it',
@@ -205,6 +207,9 @@ export function indexMarkdown(now = Date.now()) {
 		'',
 	].join('\n');
 }
+
+const SRC_MD = 'Source: https://github.com/Rhys-Lindmark/devrel-since · Data: https://github.com/Rhys-Lindmark/devrel-since#data';
+const SRC_HTML = '<p class="m src"><a href="https://github.com/Rhys-Lindmark/devrel-since">Source</a> · <a href="https://github.com/Rhys-Lindmark/devrel-since#data">Data</a></p>';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -251,7 +256,7 @@ input[name=pkg]{flex:1;min-width:10rem}button{border-color:var(--t);cursor:point
 </style></head><body><main>
 ${form ? `<form id="f"><select name="eco" aria-label="Registry"><option>npm</option><option>pypi</option><option>github</option></select><input name="pkg" placeholder="package, or owner/repo" aria-label="Package" required><input name="from" type="month" aria-label="Since" value=""><button>Check</button></form>
 <script>document.getElementById('f').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const from=f.get('from');location.href='${BASE}/'+f.get('eco')+'/'+f.get('pkg').trim()+(from?'?from='+from:'')}</script>` : ''}
-${mdToHtml(md)}
+${mdToHtml(md.replace(SRC_MD + '\n', '')).replace('</h1>', '</h1>\n' + SRC_HTML)}
 <p class="m">Agents: this page is also <a href="${BASE}.md">markdown</a>. Part of <a href="https://ai.rhyslindmark.com/auto-devrel">Auto DevRel</a>.</p>
 </main></body></html>`;
 }

@@ -16,7 +16,17 @@ Put this in your `AGENTS.md` or `CLAUDE.md`:
 Before writing code against a library you last learned about in training, fetch https://ai.rhyslindmark.com/auto-devrel/since/npm/<package>?from=<your training cutoff> (or /pypi/<package>) to see what changed since.
 ```
 
-The data comes from the npm and PyPI registries, plus each project's GitHub releases Atom feed. No API keys, no LLM. It's one experiment in [Auto DevRel](https://ai.rhyslindmark.com/auto-devrel).
+It's one experiment in [Auto DevRel](https://ai.rhyslindmark.com/auto-devrel).
+
+## Data
+
+Nothing is stored: every answer is fetched live (and cached for an hour) from public sources, with no API keys and no LLM.
+
+- npm: `https://registry.npmjs.org/<package>` (versions and publish dates)
+- PyPI: `https://pypi.org/pypi/<package>/json` (releases and upload dates)
+- GitHub: `https://github.com/<owner>/<repo>/releases.atom` (release notes)
+
+Add `?format=json` to any page to get the structured result, e.g. https://ai.rhyslindmark.com/auto-devrel/since/npm/zod?from=2026-01&format=json
 
 ## Develop
 
