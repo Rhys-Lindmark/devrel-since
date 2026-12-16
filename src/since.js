@@ -218,7 +218,8 @@ export function mdToHtml(md) {
 	const inline = (s) => esc(s)
 		.replace(/`([^`]+)`/g, '<code>$1</code>')
 		.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-		.replace(/(https:\/\/[^\s<)]+)/g, '<a href="$1">$1</a>');
+		// End a URL before trailing punctuation ("…/devrel-since." must not link the dot).
+		.replace(/(https:\/\/[^\s<)]*[^\s<).,;:])/g, '<a href="$1">$1</a>');
 	const out = [];
 	let list = false, pre = false;
 	for (const line of md.split('\n')) {
