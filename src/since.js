@@ -203,7 +203,7 @@ export function indexMarkdown(now = Date.now()) {
 		`Before writing code against a library you last learned about in training, fetch ${BASE}/npm/<package>?from=<your training cutoff> (or /pypi/<package>) to see what changed since.`,
 		'```',
 		'',
-		'Source: https://github.com/Rhys-Lindmark/devrel-since. Part of Auto DevRel: https://ai.rhyslindmark.com/auto-devrel',
+		'Source: https://github.com/Rhys-Lindmark/devrel-since. Part of DevRelBot (formerly Auto DevRel): https://ai.rhyslindmark.com/devrel-bot',
 		'',
 	].join('\n');
 }
@@ -258,6 +258,6 @@ input[name=pkg]{flex:1;min-width:10rem}button{border-color:var(--t);cursor:point
 ${form ? `<form id="f"><select name="eco" aria-label="Registry"><option>npm</option><option>pypi</option><option>github</option></select><input name="pkg" placeholder="package, or owner/repo" aria-label="Package" required><input name="from" type="month" aria-label="Since" value=""><button>Check</button></form>
 <script>document.getElementById('f').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const from=f.get('from');location.href='${BASE}/'+f.get('eco')+'/'+f.get('pkg').trim()+(from?'?from='+from:'')}</script>` : ''}
 ${mdToHtml(md.replace(SRC_MD + '\n', '')).replace('</h1>', '</h1>\n' + SRC_HTML)}
-<p class="m">Agents: this page is also <a href="${BASE}.md">markdown</a>. Part of <a href="https://ai.rhyslindmark.com/auto-devrel">Auto DevRel</a>.</p>
+<p class="m">Agents: this page is also <a href="${BASE}.md">markdown</a>. Part of <a href="https://ai.rhyslindmark.com/devrel-bot">DevRelBot</a>.</p>
 </main></body></html>`;
 }

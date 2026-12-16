@@ -16,7 +16,7 @@ Put this in your `AGENTS.md` or `CLAUDE.md`:
 Before writing code against a library you last learned about in training, fetch https://ai.rhyslindmark.com/auto-devrel/since/npm/<package>?from=<your training cutoff> (or /pypi/<package>) to see what changed since.
 ```
 
-It's one experiment in [Auto DevRel](https://ai.rhyslindmark.com/auto-devrel).
+It's one experiment in [DevRelBot](https://ai.rhyslindmark.com/devrel-bot) (formerly Auto DevRel).
 
 ## Data
 
